@@ -1,0 +1,34 @@
+{
+  "name": "zorvixel-tv",
+  "productName": "Zorvixel TV",
+  "version": "0.1.0",
+  "description": "Zorvixel TV — телевизионная оболочка для Windows",
+  "main": "dist-electron/electron/main.js",
+  "author": "Zorvixel",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && npm run build:electron && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build:electron": "tsc -p electron/tsconfig.json",
+    "build:web": "vite build",
+    "typecheck": "tsc --noEmit && tsc -p electron/tsconfig.json --noEmit",
+    "build": "npm run typecheck && npm run build:electron && npm run build:web",
+    "start": "electron .",
+    "dist": "npm run build && electron-builder --win nsis portable --x64"
+  },
+  "build": {
+    "appId": "tv.zorvixel.app",
+    "productName": "Zorvixel TV",
+    "files": ["dist/**", "dist-electron/**", "package.json"],
+    "directories": { "output": "release", "buildResources": "build" },
+    "win": { "icon": "build/icon.png" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
+    "artifactName": "ZorvixelTV-${version}-${target}.${ext}"
+  },
+  "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "devDependencies": {
+    "@types/node": "^20.14.0", "@types/react": "^18.3.3", "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1", "concurrently": "^8.2.2", "cross-env": "^7.0.3",
+    "electron": "^31.7.7", "electron-builder": "^24.13.3", "typescript": "^5.5.4",
+    "vite": "^5.4.0", "wait-on": "^7.2.0"
+  }
+}
