@@ -71,7 +71,8 @@ export default function App() {
   const progress = (id: string, pos: number, dur: number) => upd(s => ({ ...s, media: s.media.map(m => m.id === id ? { ...m, position: pos, duration: dur, lastPlayed: Date.now() } : m) }))
   const move = (id: string, d: -1 | 1) => upd(s => { const i = s.apps.findIndex(a => a.id === id), j = i + d; if (i < 0 || j < 0 || j >= s.apps.length) return s; const apps = [...s.apps]; [apps[i], apps[j]] = [apps[j], apps[i]]; return { ...s, apps } })
 
-  const appCard = (a: AppEntry) => <Card key={a.id} round title={a.name} img={a.icon} fav={isFav('app:' + a.id)} dim={missing.includes(a.id)} badge={missing.includes(a.id) ? t.missing : undefined}
+  const reorder = (from: string, to: string) => upd(s => { const apps = [...s.apps]; const i = apps.findIndex(x => x.id === from), j = apps.findIndex(x => x.id === to); if (i < 0 || j < 0) return s; apps.splice(j, 0, apps.splice(i, 1)[0]); return { ...s, apps } })
+  const appCard = (a: AppEntry) => <Card key={a.id} dragId={a.id} onReorder={reorder} round title={a.name} img={a.icon} fav={isFav('app:' + a.id)} dim={missing.includes(a.id)} badge={missing.includes(a.id) ? t.missing : undefined}
     sub={a.kind === 'url' ? new URL(a.target).hostname : undefined} onOpen={() => launch(a)} onMenu={() => setModal({ t: 'menu', kind: 'app', id: a.id })} />
   const mediaCard = (m: MediaItem) => <Card key={m.id} title={m.title} fav={isFav('media:' + m.id)} dim={missing.includes(m.id)} badge={missing.includes(m.id) ? t.missing : undefined}
     sub={`${ext(m.path).slice(1).toUpperCase()} · ${fmtSize(m.size)}`} progress={m.duration > 0 && m.position > 5 ? m.position / m.duration : undefined} onOpen={() => play(m)} onMenu={() => setModal({ t: 'menu', kind: 'media', id: m.id })} />

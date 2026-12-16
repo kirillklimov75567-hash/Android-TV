@@ -1,9 +1,11 @@
 import { ReactNode } from 'react'
-export interface CardProps { title: string; sub?: string; img?: string; round?: boolean; progress?: number; fav?: boolean; dim?: boolean; badge?: string; onOpen: () => void; onMenu?: () => void }
+export interface CardProps { title: string; sub?: string; img?: string; round?: boolean; progress?: number; fav?: boolean; dim?: boolean; badge?: string; onOpen: () => void; onMenu?: () => void; dragId?: string; onReorder?: (from: string, to: string) => void }
 export function Card(p: CardProps) {
   const letter = p.title.trim().charAt(0).toUpperCase() || '?'
   return (
-    <div className={`card ${p.round ? 'round' : 'wide'} ${p.dim ? 'dim' : ''}`} role="button" tabIndex={0} data-f
+    <div className={`card ${p.round ? 'round' : 'wide'} ${p.dim ? 'dim' : ''}`} role="button" tabIndex={0} data-f draggable={!!p.dragId}
+      onDragStart={e => p.dragId && e.dataTransfer.setData('text/plain', p.dragId)} onDragOver={e => p.dragId && e.preventDefault()}
+      onDrop={e => { const f = e.dataTransfer.getData('text/plain'); if (p.dragId && f && f !== p.dragId) p.onReorder?.(f, p.dragId) }}
       onClick={p.onOpen} onContextMenu={e => { e.preventDefault(); p.onMenu?.() }}
       onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); p.onOpen() } else if (e.key === ' ' || e.key === 'ContextMenu') { e.preventDefault(); p.onMenu?.() } }}>
       <div className="thumb">

@@ -11,7 +11,7 @@ npm run build      # проверка типов + сборка кода
 npm run start      # запуск собранной версии
 npm run dist       # установщик NSIS и portable .exe в папке release/ (запускать на Windows)
 ```
-Сборку установщика надёжнее запускать на Windows или через GitHub Actions (`.github/workflows/build.yml`).
+Сборка .exe: загрузите проект в GitHub, откройте вкладку Actions, запустите «Build Windows EXE» — готовые файлы будут в Artifacts. При публикации тега `v0.1.0` они появятся в Releases.
 
 ## Что работает
 - Главный экран с лентами, навигация стрелками, Enter, Esc/Backspace, Home, F11, Tab.
